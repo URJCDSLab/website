@@ -1,5 +1,220 @@
 [
   {
+    "title": "Supplementary material to \"Long-term assessment of nutrient dynamics in the Danube River (1996–2021) using flow-normalized indicators: Decoupling hydrological variability from management impacts\"",
+    "doi": "10.5194/egusphere-2026-7222-supplement",
+    "year": 2026,
+    "publication_date": "2026-11-26",
+    "authors": [
+      "Ángel Udías",
+      "Fayçal Bouraoui",
+      "Olga Vigiak",
+      "Francesca Moschini",
+      "Bruna Grizzetti"
+    ],
+    "journal": null,
+    "source_type": null,
+    "work_type": "other",
+    "quartile": null,
+    "issn": null,
+    "keywords": [
+      "Soil and Water Nutrient Dynamics",
+      "Integrated Water Resources Management",
+      "Hydrology and Watershed Management Studies"
+    ],
+    "landing_page_url": "https://doi.org/10.5194/egusphere-2026-7222-supplement",
+    "pdf_url": "https://doi.org/10.5194/egusphere-2026-7222-supplement",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Ángel Luis Udías Moinelo"
+    ]
+  },
+  {
+    "title": "Long-term assessment of nutrient dynamics in the Danube River (1996–2021) using flow-normalized indicators: Decoupling hydrological variability from management impacts",
+    "doi": "10.5194/egusphere-2026-7222",
+    "year": 2026,
+    "publication_date": "2026-11-26",
+    "authors": [
+      "Ángel Udías",
+      "Fayçal Bouraoui",
+      "Olga Vigiak",
+      "Francesca Moschini",
+      "Bruna Grizzetti"
+    ],
+    "journal": null,
+    "source_type": null,
+    "work_type": "preprint",
+    "quartile": null,
+    "issn": null,
+    "keywords": [
+      "Soil and Water Nutrient Dynamics",
+      "Water Quality and Pollution Assessment",
+      "Aquatic Ecosystems and Phytoplankton Dynamics"
+    ],
+    "landing_page_url": "https://doi.org/10.5194/egusphere-2026-7222",
+    "pdf_url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7222/egusphere-2026-7222.pdf",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Ángel Luis Udías Moinelo"
+    ]
+  },
+  {
+    "title": "Rethinking Data Complexity for Feature Selection: A Multivariate Perspective",
+    "doi": "10.1007/978-3-032-45367-9_5",
+    "year": 2026,
+    "publication_date": "2026-11-20",
+    "authors": [
+      "Carmen Lancho",
+      "Daniela Moctezuma"
+    ],
+    "journal": "Lecture notes in computer science",
+    "source_type": "book series",
+    "work_type": "conference",
+    "quartile": null,
+    "issn": "0302-9743",
+    "keywords": [
+      "Statistical Methods and Applications",
+      "Statistical Methods and Inference",
+      "Machine Learning and Data Classification"
+    ],
+    "landing_page_url": "https://doi.org/10.1007/978-3-032-45367-9_5",
+    "pdf_url": null,
+    "is_oa": false,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Carmen Lancho Martín"
+    ]
+  },
+  {
+    "title": "Race-EvolveCluster: Evolutionary Streaming Clustering for Swimming Race Dynamics",
+    "doi": "10.1007/978-3-032-45367-9_12",
+    "year": 2026,
+    "publication_date": "2026-11-20",
+    "authors": [
+      "Alonso G. Romero",
+      "Carmen Lancho",
+      "Óscar Soto-Sánchez",
+      "Isaac Martín de Diego"
+    ],
+    "journal": "Lecture notes in computer science",
+    "source_type": "book series",
+    "work_type": "conference",
+    "quartile": null,
+    "issn": "0302-9743",
+    "keywords": [
+      "Advanced Clustering Algorithms Research",
+      "Sports Performance and Training",
+      "Sports Analytics and Performance"
+    ],
+    "landing_page_url": "https://doi.org/10.1007/978-3-032-45367-9_12",
+    "pdf_url": null,
+    "is_oa": false,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Isaac Martín de Diego",
+      "Carmen Lancho Martín"
+    ]
+  },
+  {
+    "title": "Classifying Soil Organic Carbon Content Using Environmental and Livestock Tracking Data",
+    "doi": "10.1007/978-3-032-45367-9_11",
+    "year": 2026,
+    "publication_date": "2026-11-20",
+    "authors": [
+      "Enrique Roa",
+      "Carmen Lancho",
+      "Víctor Aceña",
+      "Isaac Martín de Diego",
+      "Patricia Arrogante‐Funes",
+      "Adrián G. Bruzón",
+      "Fátima Arrogante‐Funes",
+      "Francisco Maroto Molina",
+      "Eseró Padrón Tejera",
+      "M. Pilar Torralbo Muñoz",
+      "Erika T. Zuluaga Zuluaga"
+    ],
+    "journal": "Lecture notes in computer science",
+    "source_type": "book series",
+    "work_type": "conference",
+    "quartile": null,
+    "issn": "0302-9743",
+    "keywords": [
+      "Soil Geostatistics and Mapping",
+      "Remote Sensing in Agriculture",
+      "Soil Carbon and Nitrogen Dynamics"
+    ],
+    "landing_page_url": "https://doi.org/10.1007/978-3-032-45367-9_11",
+    "pdf_url": null,
+    "is_oa": false,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Isaac Martín de Diego",
+      "Enrique Roa Rastrilla",
+      "Carmen Lancho Martín",
+      "Víctor Aceña Gil"
+    ]
+  },
+  {
+    "title": "CALF: Certified Anytime Lagrangian Forests",
+    "doi": "10.1007/978-3-032-45367-9_42",
+    "year": 2026,
+    "publication_date": "2026-11-20",
+    "authors": [
+      "Rubén R. Fernández",
+      "A. F. Narciso",
+      "A. Moratilla",
+      "E. Fernández"
+    ],
+    "journal": "Lecture notes in computer science",
+    "source_type": "book series",
+    "work_type": "conference",
+    "quartile": null,
+    "issn": "0302-9743",
+    "keywords": [
+      "Explainable Artificial Intelligence (XAI)",
+      "Formal Methods in Verification",
+      "Data Mining Algorithms and Applications"
+    ],
+    "landing_page_url": "https://doi.org/10.1007/978-3-032-45367-9_42",
+    "pdf_url": null,
+    "is_oa": false,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Rubén Rodríguez Fernández"
+    ]
+  },
+  {
+    "title": "Physical and Synthetic Evaluation of Event Integrity, BLE Transmission, and Browser Reconstruction in the PHUKUY Spirometer",
+    "doi": "10.3390/app162211320",
+    "year": 2026,
+    "publication_date": "2026-11-15",
+    "authors": [
+      "Heyul Chavez",
+      "Gianpierre Zapata",
+      "Daniel Palacios Alonso",
+      "Javier Garzás",
+      "Carlos Raymundo"
+    ],
+    "journal": "Applied Sciences",
+    "source_type": "journal",
+    "work_type": "journal",
+    "quartile": "Q4",
+    "issn": "2076-3417",
+    "keywords": [
+      "Arduino and IoT Applications",
+      "Bluetooth and Wireless Communication Technologies",
+      "Embedded Systems and FPGA Design"
+    ],
+    "landing_page_url": "https://doi.org/10.3390/app162211320",
+    "pdf_url": "https://doi.org/10.3390/app162211320",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Javier Garzás Parra"
+    ]
+  },
+  {
     "title": "El arte matemático de cortar sin desperdiciar: del rollo de acero a la caja de cartón",
     "doi": "10.66806/fundacion_muyinteresante.624824",
     "year": 2026,
@@ -61,6 +276,35 @@
     ]
   },
   {
+    "title": "Reliable information fusion in generative multi-agent systems: A systematic evidence map and dependence-aware evaluation framework",
+    "doi": "10.1016/j.knosys.2026.117400",
+    "year": 2026,
+    "publication_date": "2026-11-01",
+    "authors": [
+      "Alberto Fernández-Isabel",
+      "Isaac Martín de Diego",
+      "Rubén Fuentes‐Fernández"
+    ],
+    "journal": "Knowledge-Based Systems",
+    "source_type": "journal",
+    "work_type": "journal",
+    "quartile": "Q1",
+    "issn": "0950-7051",
+    "keywords": [
+      "Multi-Agent Systems and Negotiation",
+      "Access Control and Trust",
+      "Natural Language Processing Techniques"
+    ],
+    "landing_page_url": "https://doi.org/10.1016/j.knosys.2026.117400",
+    "pdf_url": "https://doi.org/10.1016/j.knosys.2026.117400",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Isaac Martín de Diego",
+      "Alberto Fernández Isabel"
+    ]
+  },
+  {
     "title": "Interacción entre la edad gestacional y el tipo de procedimiento doloroso en la evaluación del dolor neonatal: estudio multicéntrico",
     "doi": "10.1016/j.anpedi.2026.504421",
     "year": 2026,
@@ -90,6 +334,36 @@
     "cited_by_count": 0,
     "dslab_authors": [
       "Juan José Fernández Muñoz"
+    ]
+  },
+  {
+    "title": "A genetic algorithm approach for the two-dimensional variable-sized cutting stock problems",
+    "doi": "10.1016/j.ejor.2026.11.022",
+    "year": 2026,
+    "publication_date": "2026-11-01",
+    "authors": [
+      "Paula Terán-Viadero",
+      "Antonio Alonso‐Ayuso",
+      "Maria Antónia Carravilla",
+      "F. Javier Martín-Campo",
+      "José Fernando Oliveira"
+    ],
+    "journal": "European Journal of Operational Research",
+    "source_type": "journal",
+    "work_type": "journal",
+    "quartile": "Q1",
+    "issn": "0377-2217",
+    "keywords": [
+      "Optimization and Packing Problems",
+      "Scheduling and Optimization Algorithms",
+      "Metaheuristic Optimization Algorithms Research"
+    ],
+    "landing_page_url": "https://doi.org/10.1016/j.ejor.2026.11.022",
+    "pdf_url": null,
+    "is_oa": false,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Antonio Alonso Ayuso"
     ]
   },
   {
