@@ -1,5 +1,64 @@
 [
   {
+    "title": "Interaction between gestational age and type of painful procedure in the assessment of neonatal pain: A multicenter study",
+    "doi": "10.1016/j.anpede.2026.504421",
+    "year": 2026,
+    "publication_date": "2026-12-01",
+    "authors": [
+      "Irene Núñez López",
+      "María Gema Cid Expósito",
+      "Raquel Abalo",
+      "Juan José Fernández Muñoz",
+      "Natalia Cuadrado Obregón",
+      "Clara Alonso Díaz",
+      "Laura Collados Gómez"
+    ],
+    "journal": "Anales de Pediatría (English Edition)",
+    "source_type": "journal",
+    "work_type": "journal",
+    "quartile": null,
+    "issn": "2341-2879",
+    "keywords": [
+      "Pediatric Pain Management Techniques",
+      "Infant Development and Preterm Care",
+      "Pain Mechanisms and Treatments"
+    ],
+    "landing_page_url": "https://doi.org/10.1016/j.anpede.2026.504421",
+    "pdf_url": "https://www.sciencedirect.com/science/article/pii/S2341287926004540/pdf",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Juan José Fernández Muñoz"
+    ]
+  },
+  {
+    "title": "Evaluación exploratoria de la navegación y los contenidos de la web MotivaD@S-URJC",
+    "doi": "10.21950/yzozaz",
+    "year": 2026,
+    "publication_date": "2026-11-29",
+    "authors": [
+      "Clara Janneth Santos Martínez",
+      "Maria Teresa Gonzalez de Lena"
+    ],
+    "journal": "e-cienciaDatos",
+    "source_type": "repository",
+    "work_type": "other",
+    "quartile": null,
+    "issn": null,
+    "keywords": [
+      "Usability and User Interface Design",
+      "Information Architecture and Usability",
+      "Digital Accessibility for Disabilities"
+    ],
+    "landing_page_url": "https://doi.org/10.21950/yzozaz",
+    "pdf_url": "https://doi.org/10.21950/yzozaz",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "María Teresa González de Lena Alonso"
+    ]
+  },
+  {
     "title": "Supplementary material to \"Long-term assessment of nutrient dynamics in the Danube River (1996–2021) using flow-normalized indicators: Decoupling hydrological variability from management impacts\"",
     "doi": "10.5194/egusphere-2026-7222-supplement",
     "year": 2026,
@@ -359,7 +418,7 @@
       "Metaheuristic Optimization Algorithms Research"
     ],
     "landing_page_url": "https://doi.org/10.1016/j.ejor.2026.11.022",
-    "pdf_url": null,
+    "pdf_url": "https://doi.org/10.1016/j.ejor.2026.11.022",
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
@@ -717,7 +776,7 @@
     "landing_page_url": "https://doi.org/10.3897/jucs.166944",
     "pdf_url": "https://doi.org/10.3897/jucs.166944",
     "is_oa": true,
-    "cited_by_count": 0,
+    "cited_by_count": 1,
     "dslab_authors": [
       "Javier Garzás Parra",
       "Gema Gutiérrez Peña"
