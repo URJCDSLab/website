@@ -1,5 +1,60 @@
 [
   {
+    "title": "Autonomous LLM-Based Agentic System for Cybersecurity Auditing in Isolated Environments",
+    "doi": "10.3390/engproc2026169014",
+    "year": 2026,
+    "publication_date": "2026-12-07",
+    "authors": [
+      "Alejandro Barrena Millán",
+      "Pablo G. Rodríguez",
+      "Alberto Fernández-Isabel"
+    ],
+    "journal": null,
+    "source_type": null,
+    "work_type": "conference",
+    "quartile": null,
+    "issn": null,
+    "keywords": [
+      "Web Application Security Vulnerabilities",
+      "Network Security and Intrusion Detection",
+      "Adversarial Robustness in Machine Learning"
+    ],
+    "landing_page_url": "https://doi.org/10.3390/engproc2026169014",
+    "pdf_url": "https://www.mdpi.com/2673-4591/169/1/14/pdf",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "Alberto Fernández Isabel"
+    ]
+  },
+  {
+    "title": "Captación, inscripción y participación en el proyecto MotivaD@S-URJC",
+    "doi": "10.21950/r0d9uw",
+    "year": 2026,
+    "publication_date": "2026-12-06",
+    "authors": [
+      "Clara Janneth Santos Martínez",
+      "Maria Teresa Gonzalez de Lena"
+    ],
+    "journal": "e-cienciaDatos",
+    "source_type": "repository",
+    "work_type": "other",
+    "quartile": null,
+    "issn": null,
+    "keywords": [
+      "Mentoring and Academic Development",
+      "Career Development and Diversity",
+      "Higher Education Practises and Engagement"
+    ],
+    "landing_page_url": "https://doi.org/10.21950/r0d9uw",
+    "pdf_url": "https://doi.org/10.21950/r0d9uw",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "María Teresa González de Lena Alonso"
+    ]
+  },
+  {
     "title": "Interaction between gestational age and type of painful procedure in the assessment of neonatal pain: A multicenter study",
     "doi": "10.1016/j.anpede.2026.504421",
     "year": 2026,
@@ -29,6 +84,33 @@
     "cited_by_count": 0,
     "dslab_authors": [
       "Juan José Fernández Muñoz"
+    ]
+  },
+  {
+    "title": "Evaluación formativa por pares del EpC-I y valoración de las actividades de IF26-GALA de MotivaD@S-URJC",
+    "doi": "10.21950/54z9zs",
+    "year": 2026,
+    "publication_date": "2026-11-30",
+    "authors": [
+      "Clara Janneth Santos Martínez",
+      "Maria Teresa Gonzalez de Lena"
+    ],
+    "journal": "e-cienciaDatos",
+    "source_type": "repository",
+    "work_type": "other",
+    "quartile": null,
+    "issn": null,
+    "keywords": [
+      "Higher Education Teaching and Evaluation",
+      "Higher Education Practises and Engagement",
+      "Research, Science, and Academia"
+    ],
+    "landing_page_url": "https://doi.org/10.21950/54z9zs",
+    "pdf_url": "https://doi.org/10.21950/54z9zs",
+    "is_oa": true,
+    "cited_by_count": 0,
+    "dslab_authors": [
+      "María Teresa González de Lena Alonso"
     ]
   },
   {
