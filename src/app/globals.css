@@ -175,6 +175,13 @@ body {
   font-weight: 500;
 }
 
+/* Interactive hero canvas: suppress text selection during drag while keeping vertical touch scroll free */
+.hero-interactive-canvas {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Integrated arrowless scrollbar (WebKit/Blink) + thin native scrollbar (Firefox) */
 ::-webkit-scrollbar {
   width: 8px;

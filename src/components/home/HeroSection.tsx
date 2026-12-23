@@ -24,18 +24,18 @@ export function HeroSection({
       <HeroCanvas paused={canvasPaused} />
 
       {/* Main editorial clearing */}
-      <div className="hero-scroll-content relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-36 sm:py-24">
+      <div className="hero-scroll-content relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-36 sm:py-24 pointer-events-none">
         <div className="max-w-[680px]">
-          <h1 className="heading-1 text-[#111827] dark:text-[#eef0f5]">
+          <h1 className="heading-1 text-[#111827] dark:text-[#eef0f5] w-fit pointer-events-auto">
             Data science built on
             <br className="hidden sm:inline" /> mathematical rigor
           </h1>
 
-          <p className="mt-6 title-2 font-normal text-[#4b5565] dark:text-[#a3a9b8] max-w-[580px]">
+          <p className="mt-6 title-2 font-normal text-[#4b5565] dark:text-[#a3a9b8] max-w-[580px] pointer-events-auto">
             The Data Science Lab at Universidad Rey Juan Carlos advances machine learning, optimization, and applied AI across science, teaching, and industry.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 w-fit pointer-events-auto">
             <Link
               href="/research/"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-base font-semibold text-white bg-[#0074a3] hover:bg-[#005f87] dark:bg-[#38bdf8] dark:hover:bg-[#7dd3fc] dark:text-[#0b0d14] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
@@ -47,7 +47,7 @@ export function HeroSection({
 
           <nav
             aria-label="Laboratory highlights"
-            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 caption-2 text-[#4b5565] dark:text-[#a3a9b8]"
+            className="mt-8 w-fit pointer-events-auto flex flex-wrap items-center gap-x-5 gap-y-2 caption-2 text-[#4b5565] dark:text-[#a3a9b8]"
           >
             <Link
               href="/research/publications/"
