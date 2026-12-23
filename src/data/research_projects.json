@@ -5,7 +5,7 @@
     "period": "2026 - 2029",
     "image": "/assets/images/research_projects/degem.jpg",
     "fundingLogo": "/assets/images/research_projects/MICIU+Cofinanciado+AEI.svg",
-    "description": "Detecting & Governing Drift in Generative Models (DEGEM) is a research project funded under Spain's 2025 Knowledge Generation Projects call (Grant PID2025-171820OB-I00, MICIU/AEI/10.13039/501100011033, co-funded by the EU). It develops a rigorous framework to detect, explain, and govern drift in LLMs and generative AI through statistical monitoring, verifiable explainability, and drift-aware MLOps adaptation."
+    "description": "Detecting & Governing Drift in Generative Models (DEGEM) is a research project funded under Spain's 2025 Knowledge Generation Projects call. It develops a rigorous framework to detect, explain, and govern drift in LLMs and generative AI through statistical monitoring, verifiable explainability, and drift-aware MLOps adaptation."
   },
   {
     "id": "lic-data-ai",
