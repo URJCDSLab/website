@@ -598,7 +598,8 @@
     "cited_by_count": 0,
     "dslab_authors": [
       "Isaac Martín de Diego",
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "hybrid",
     "countries": [
@@ -1478,10 +1479,11 @@
     "authors": [
       "Roberto Gallardo-Cava",
       "David Ortega-DelCampo",
-      "Daniel Palacios‐Alonso",
+      "Daniel Palacios-Alonso",
       "Javier M. Moguerza",
       "Cristina Conde",
-      "Enrique Cabello"
+      "Enrique Cabello",
+      "Christian Rathgeb"
     ],
     "journal": "IET Biometrics",
     "source_type": "journal",
@@ -1517,6 +1519,9 @@
     "year": 2026,
     "publication_date": "2026-01-01",
     "authors": [
+      "Joana Gutiérrez García",
+      "Silvia Ortíz Molina",
+      "Ricardo Pocinho",
       "Juan José Fernández Muñoz"
     ],
     "journal": "Healthcare",
@@ -1686,7 +1691,10 @@
     "cited_by_count": 0,
     "dslab_authors": [
       "Alberto Fernández Isabel",
-      "Javier Sánchez García-Ochoa"
+      "Javier Sánchez García-Ochoa",
+      "Rubén Rodríguez Fernández",
+      "Isaac Martín de Diego",
+      "Emilio López Cano"
     ],
     "oa_status": "gold",
     "countries": [
@@ -1750,7 +1758,9 @@
     "year": 2026,
     "publication_date": "2026-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "Jordi Castro",
+      "Laureano F. Escudero",
+      "Juan F. Monge"
     ],
     "journal": "European Journal of Operational Research",
     "source_type": "journal",
@@ -1786,7 +1796,9 @@
     "year": 2026,
     "publication_date": "2026-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "Laureano F. Escudero",
+      "M. Araceli Garín",
+      "Aitziber Unzueta"
     ],
     "journal": "Annals of Operations Research",
     "source_type": "journal",
@@ -1922,7 +1934,8 @@
     "is_oa": true,
     "cited_by_count": 11,
     "dslab_authors": [
-      "Ángel Luis Udías Moinelo"
+      "Ángel Luis Udías Moinelo",
+      "María Jesús Algar Díaz"
     ],
     "oa_status": "gold",
     "countries": [
@@ -3343,7 +3356,12 @@
     "year": 2025,
     "publication_date": "2025-01-01",
     "authors": [
-      "Javier Sánchez García-Ochoa"
+      "Alonso González Romero",
+      "Carmen Lancho Martín",
+      "Álvaro Novillo",
+      "Víctor Aceña",
+      "Javier García-Ochoa",
+      "Isaac Martín de Diego"
     ],
     "journal": "XLI Congreso Nacional de Estadística e Investigación Operativa",
     "source_type": "conference-paper",
@@ -3356,7 +3374,10 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Javier Sánchez García-Ochoa"
+      "Javier Sánchez García-Ochoa",
+      "Carmen Lancho Martín",
+      "Víctor Aceña Gil",
+      "Isaac Martín de Diego"
     ]
   },
   {
@@ -3388,7 +3409,8 @@
     "dslab_authors": [
       "Isaac Martín de Diego",
       "Alberto Fernández Isabel",
-      "Carmen Lancho Martín"
+      "Carmen Lancho Martín",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "green",
     "countries": [
@@ -3470,7 +3492,14 @@
     "year": 2025,
     "publication_date": "2025-01-01",
     "authors": [
-      "Javier Sánchez García-Ochoa"
+      "Alberto Fernández-Isabel",
+      "Isaac Martín de Diego",
+      "Emilio L. Cano",
+      "Rubén R. Fernández",
+      "Javier García-Ochoa",
+      "Romy R. Ravines",
+      "Ovidio López",
+      "Jaume Puigbó"
     ],
     "journal": "Proceedings of the 10th Jornadas Nacionales de Investigación en Ciberseguridad",
     "source_type": "conference-paper",
@@ -3483,7 +3512,11 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Javier Sánchez García-Ochoa"
+      "Javier Sánchez García-Ochoa",
+      "Alberto Fernández Isabel",
+      "Isaac Martín de Diego",
+      "Emilio López Cano",
+      "Rubén Rodríguez Fernández"
     ]
   },
   {
@@ -3492,7 +3525,12 @@
     "year": 2025,
     "publication_date": "2025-01-01",
     "authors": [
-      "Isaac Martín de Diego"
+      "Javier García-Ochoa",
+      "Alberto Fernández-Isabel",
+      "Clara Contreras",
+      "Rubén Fernández",
+      "Diego de",
+      "Marta Beltrán"
     ],
     "journal": "Computer Science and Information Systems",
     "source_type": "journal",
@@ -3537,7 +3575,12 @@
     "year": 2025,
     "publication_date": "2025-01-01",
     "authors": [
-      "Javier Sánchez García-Ochoa"
+      "Javier García-Ochoa",
+      "Alberto Fernández-Isabel",
+      "Isaac Martín de Diego",
+      "Clara Contreras",
+      "Romy R. Ravines",
+      "Ovidio López"
     ],
     "journal": "Proceedings of the 10th Jornadas Nacionales de Investigación en Ciberseguridad",
     "source_type": "conference-paper",
@@ -3550,7 +3593,9 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Javier Sánchez García-Ochoa"
+      "Javier Sánchez García-Ochoa",
+      "Alberto Fernández Isabel",
+      "Isaac Martín de Diego"
     ]
   },
   {
@@ -3579,7 +3624,8 @@
     "cited_by_count": 0,
     "dslab_authors": [
       "Felipe Ortega Soto",
-      "Javier Gómez Miguel"
+      "Javier Gómez Miguel",
+      "Elena García-Morato Piñán"
     ],
     "oa_status": "closed",
     "countries": [
@@ -4620,7 +4666,8 @@
       "María Jesús Algar Díaz",
       "César Alfaro Gimeno",
       "Felipe Ortega Soto",
-      "Javier Gómez Miguel"
+      "Javier Gómez Miguel",
+      "Elena García-Morato Piñán"
     ]
   },
   {
@@ -5224,7 +5271,11 @@
     "year": 2024,
     "publication_date": "2024-01-01",
     "authors": [
-      "Isaac Martín de Diego"
+      "Raúl Moreno",
+      "Alberto Fernández-Isabel",
+      "Víctor Aceña",
+      "Isaac Martín de Diego",
+      "M. Javier Moguerza"
     ],
     "journal": "Computer Science and Information Systems",
     "source_type": "journal",
@@ -7182,7 +7233,9 @@
     "year": 2023,
     "publication_date": "2023-01-01",
     "authors": [
-      "Javier Garzás Parra"
+      "Roberto Pico-Saltos",
+      "Javier Garzás",
+      "Andrés Redchuk"
     ],
     "journal": "Revista De Ciencias Sociales",
     "source_type": "journal",
@@ -7305,7 +7358,9 @@
     "year": 2023,
     "publication_date": "2023-01-01",
     "authors": [
-      "Antonio Alonso Ayuso"
+      "Antonio Alonso Ayuso",
+      "Laureano Escudero",
+      "Silvano Martello"
     ],
     "journal": "Discrete Applied Mathematics",
     "source_type": "journal-issue",
@@ -7949,12 +8004,13 @@
     "year": 2022,
     "publication_date": "2022-09-26",
     "authors": [
-      "Raúl Moreno",
-      "Alberto Fernández-Isabel",
-      "Isaac Martín de Diego",
-      "Javier M. Moguerza",
-      "Carmen Lancho",
-      "Marina Cuesta Santa Teresa"
+      "R. Moreno",
+      "M. Viajes",
+      "A. Fernandez-Isabel",
+      "I.M. De Diego",
+      "J.M. Moguerza",
+      "C. Lancho",
+      "M. Cuesta"
     ],
     "journal": "Annals of Computer Science and Information Systems",
     "source_type": "conference",
@@ -11428,7 +11484,16 @@
     "year": 2021,
     "publication_date": "2021-01-01",
     "authors": [
-      "Juan José Fernández Muñoz"
+      "Francisco Cantero López",
+      "Ginés Elvira Ruiz",
+      "Pablo Peñafiel Verdú",
+      "Juan Martínez Sánchez",
+      "Juan José Sánchez Muñoz",
+      "Carmen Muñoz Esparza",
+      "David José Vázquez Andrés",
+      "Miguel Martínez Herrera",
+      "Francisco José García Almagro",
+      "Arcadi García Alberola"
     ],
     "journal": "REVISTA ESPANOLA DE CARDIOLOGIA",
     "source_type": "journal",
@@ -11441,7 +11506,8 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Juan José Fernández Muñoz"
+      "Juan José Fernández Muñoz",
+      "Francisco Javier Cantero Zorita"
     ],
     "oa_status": "closed",
     "countries": [
@@ -13999,7 +14065,8 @@
     "cited_by_count": 30,
     "dslab_authors": [
       "Isaac Martín de Diego",
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "closed",
     "countries": [
@@ -14981,7 +15048,8 @@
     "is_oa": true,
     "cited_by_count": 5,
     "dslab_authors": [
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "gold",
     "countries": [
@@ -15370,7 +15438,8 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Juan José Fernández Muñoz"
+      "Juan José Fernández Muñoz",
+      "María Jesús Algar Díaz"
     ]
   },
   {
@@ -15507,7 +15576,9 @@
     "year": 2019,
     "publication_date": "2019-01-01",
     "authors": [
-      "Ángel Luis Udías Moinelo"
+      "A.A. Karabulut",
+      "A. Udias",
+      "O. Vigiak"
     ],
     "journal": "Ecosystem Services",
     "source_type": "journal",
@@ -16751,7 +16822,12 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "Y. Aguilar",
+      "A. Gordillo",
+      "G. Quispe",
+      "C. Raymundo",
+      "F. Dominguez",
+      "J.M. Moguerza"
     ],
     "journal": "CISCI 2018 - Decima Septima Conferencia Iberoamericana en Sistemas, Cibernetica e Informatica, Decimo Quinto Simposium Iberoamericano en Educacion, Cibernetica e Informatica, SIECI 2018 - Memorias",
     "source_type": "conference-paper",
@@ -16791,7 +16867,8 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "closed",
     "countries": [
@@ -16810,7 +16887,10 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Juan José Fernández Muñoz"
+      "Juan Ramón Molina",
+      "Juan Pedro García",
+      "Juan José Fernández",
+      "Francisco Rodríguez y Silva"
     ],
     "journal": "SCIENCE OF THE TOTAL ENVIRONMENT",
     "source_type": "journal",
@@ -16942,7 +17022,11 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "V. Portocarrero",
+      "G. Quispe",
+      "V. Nuñez",
+      "C. Raymundo",
+      "J.M. Moguerza"
     ],
     "journal": "CISCI 2018 - Decima Septima Conferencia Iberoamericana en Sistemas, Cibernetica e Informatica, Decimo Quinto Simposium Iberoamericano en Educacion, Cibernetica e Informatica, SIECI 2018 - Memorias",
     "source_type": "conference-paper",
@@ -16964,7 +17048,11 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "L. Alvarado",
+      "G. Quispe",
+      "C. Raymundo",
+      "F. Dominguez",
+      "J.M. Moguerza"
     ],
     "journal": "CISCI 2018 - Decima Septima Conferencia Iberoamericana en Sistemas, Cibernetica e Informatica, Decimo Quinto Simposium Iberoamericano en Educacion, Cibernetica e Informatica, SIECI 2018 - Memorias",
     "source_type": "conference-paper",
@@ -17008,7 +17096,12 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "K. Guillen",
+      "K. Umasi",
+      "G. Quispe",
+      "V. Nuñez",
+      "C. Raymundo",
+      "J.M. Moguerza"
     ],
     "journal": "CISCI 2018 - Decima Septima Conferencia Iberoamericana en Sistemas, Cibernetica e Informatica, Decimo Quinto Simposium Iberoamericano en Educacion, Cibernetica e Informatica, SIECI 2018 - Memorias",
     "source_type": "conference-paper",
@@ -17030,7 +17123,12 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "M. Paredes",
+      "J. Villa",
+      "G. Quispe",
+      "V. Nuñez",
+      "C. Raymundo",
+      "J.M. Moguerza"
     ],
     "journal": "CISCI 2018 - Decima Septima Conferencia Iberoamericana en Sistemas, Cibernetica e Informatica, Decimo Quinto Simposium Iberoamericano en Educacion, Cibernetica e Informatica, SIECI 2018 - Memorias",
     "source_type": "conference-paper",
@@ -17125,7 +17223,12 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "R. Arias",
+      "M. Alvarez",
+      "G. Quispe",
+      "C. Raymundo",
+      "F. Dominguez",
+      "J.M. Moguerza"
     ],
     "journal": "Cisci 2018 Decima Septima Conferencia Iberoamericana En Sistemas Cibernetica E Informatica Decimo Quinto Simposium Iberoamericano En Educacion Cibernetica E Informatica Sieci 2018 Memorias",
     "source_type": "conference-paper",
@@ -17316,7 +17419,13 @@
     "year": 2018,
     "publication_date": "2018-01-01",
     "authors": [
-      "Ángel Luis Udías Moinelo"
+      "A. Udias",
+      "M. Pastori",
+      "C. Dondeynaz",
+      "C. Carmona Moreno",
+      "A. Ali",
+      "L. Cattaneo",
+      "J. Cano"
     ],
     "journal": "Computers and Electronics in Agriculture",
     "source_type": "journal",
@@ -18476,7 +18585,10 @@
     "year": 2017,
     "publication_date": "2017-01-01",
     "authors": [
-      "Isaac Martín de Diego"
+      "I.M. De Diego",
+      "I.S. Román",
+      "C. Conde",
+      "E. Cabello"
     ],
     "journal": "ICETE 2017 - Proceedings of the 14th International Joint Conference on e-Business and Telecommunications",
     "source_type": "conference-paper",
@@ -18641,7 +18753,9 @@
     "year": 2017,
     "publication_date": "2017-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "L.F. Escudero",
+      "J.W. Horton",
+      "J.E. Scheiderich"
     ],
     "journal": "Proceedings of the Annual Reliability and Maintainability Symposium",
     "source_type": "conference-paper",
@@ -18841,7 +18955,8 @@
     "is_oa": true,
     "cited_by_count": 7,
     "dslab_authors": [
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "gold",
     "countries": [
@@ -19010,7 +19125,10 @@
     "year": 2017,
     "publication_date": "2017-01-01",
     "authors": [
-      "Ángel Luis Udías Moinelo"
+      "M. Pastori",
+      "A. Udias",
+      "F. Bouraoui",
+      "G. Bidoglio"
     ],
     "journal": "Journal of Environmental Informatics",
     "source_type": "journal",
@@ -19961,10 +20079,12 @@
     "year": 2016,
     "publication_date": "2016-03-01",
     "authors": [
-      "César Álfaro",
-      "José M. Lavín",
-      "Javier Gómez",
-      "David Rı́os Insua"
+      "Cesar Alfaro",
+      "Jose M. Lavin",
+      "Javier Gomez",
+      "David Rios",
+      "L Teran",
+      "A Meier"
     ],
     "journal": null,
     "source_type": null,
@@ -20146,7 +20266,8 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "diamond",
     "dslab_author_roles": {
@@ -20162,7 +20283,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Ángel Luis Udías Moinelo"
+      "A. Fernández-Santamarina",
+      "F. Magdaleno",
+      "A. Udias"
     ],
     "journal": "River Research and Applications",
     "source_type": "journal",
@@ -20175,7 +20298,8 @@
     "is_oa": false,
     "cited_by_count": 0,
     "dslab_authors": [
-      "Ángel Luis Udías Moinelo"
+      "Ángel Luis Udías Moinelo",
+      "Alberto Fernández Isabel"
     ],
     "oa_status": "closed",
     "countries": [
@@ -20246,7 +20370,13 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Juan José Fernández Muñoz"
+      "Juan J. Fernández-Muñoz",
+      "María Palacios-Ceña",
+      "Margarita Cigarán-Méndez",
+      "Ricardo Ortega-Santiago",
+      "Ana I. de-la-Llave-Rincón",
+      "Jaime Salom-Moreno",
+      "César Fernández-de-las-Peñas"
     ],
     "journal": "CLINICAL JOURNAL OF PAIN",
     "source_type": "journal",
@@ -20278,7 +20408,10 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "L.F. Escudero",
+      "M.A. Garín",
+      "M. Merino",
+      "G. Pérez"
     ],
     "journal": "European Journal of Operational Research",
     "source_type": "journal",
@@ -20392,7 +20525,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "C. Beltran-Royo",
+      "L.F. Escudero",
+      "H. Zhang"
     ],
     "journal": "Omega (United Kingdom)",
     "source_type": "journal",
@@ -20425,7 +20560,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Antonio Alonso Ayuso"
+      "A. Alonso-Ayuso",
+      "L.F. Escudero",
+      "F.J. Martín-Campo"
     ],
     "journal": "European Journal of Operational Research",
     "source_type": "journal",
@@ -20480,7 +20617,8 @@
     "is_oa": false,
     "cited_by_count": 2,
     "dslab_authors": [
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "diamond",
     "countries": [
@@ -20521,7 +20659,15 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Isaac Martín de Diego"
+      "T. Baidyk",
+      "E. Kussul",
+      "Z. Cruz Monterrosas",
+      "A.J. Ibarra Gallardo",
+      "K.L. Roldán Serrato",
+      "C. Conde",
+      "A. Serrano",
+      "I. Martín de Diego",
+      "E. Cabello"
     ],
     "journal": "Neural Computing and Applications",
     "source_type": "journal",
@@ -20554,7 +20700,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Antonio Alonso Ayuso"
+      "A. Alonso-Ayuso",
+      "L.F. Escudero",
+      "F.J. Martín-Campo"
     ],
     "journal": "Transportation Science",
     "source_type": "journal",
@@ -20660,7 +20808,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "L.F. Escudero",
+      "M.A. Garín",
+      "A. Unzueta"
     ],
     "journal": "Computers and Operations Research",
     "source_type": "journal",
@@ -20727,7 +20877,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Antonio Alonso Ayuso"
+      "A. Alonso-Ayuso",
+      "L.F. Escudero",
+      "F.J. Martín-Campo"
     ],
     "journal": "TOP",
     "source_type": "journal",
@@ -20782,7 +20934,8 @@
     "is_oa": true,
     "cited_by_count": 4,
     "dslab_authors": [
-      "Alberto Fernández Isabel"
+      "Alberto Fernández Isabel",
+      "Rubén Rodríguez Fernández"
     ],
     "oa_status": "diamond",
     "countries": [
@@ -20801,7 +20954,8 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Laureano Escudero Bueno"
+      "L.F. Escudero",
+      "S. Muñoz"
     ],
     "journal": "Discrete Applied Mathematics",
     "source_type": "journal",
@@ -20833,7 +20987,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "César Alfaro Gimeno"
+      "J. Gomez",
+      "D. Rios Insua",
+      "César Alfaro"
     ],
     "journal": "European Journal of Operational Research",
     "source_type": "journal",
@@ -20856,7 +21012,9 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Antonio Alonso Ayuso"
+      "E.L. Cano",
+      "J.M. Moguerza",
+      "A. Alonso-Ayuso"
     ],
     "journal": "Energy and Buildings",
     "source_type": "journal",
@@ -20898,7 +21056,11 @@
     "year": 2016,
     "publication_date": "2016-01-01",
     "authors": [
-      "Javier Martínez Moguerza"
+      "C. Alfaro",
+      "J. Cano-Montero",
+      "J. Gómez",
+      "J.M. Moguerza",
+      "F. Ortega"
     ],
     "journal": "Annals of Operations Research",
     "source_type": "journal",
@@ -20913,7 +21075,8 @@
     "dslab_authors": [
       "Javier Martínez Moguerza",
       "César Alfaro Gimeno",
-      "Javier Gómez Miguel"
+      "Javier Gómez Miguel",
+      "Felipe Ortega Soto"
     ],
     "oa_status": "closed",
     "countries": [

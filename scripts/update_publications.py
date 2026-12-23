@@ -412,44 +412,139 @@ def build_authors_metrics(active_members, out_path="src/data/publications/author
     return payload
 
 
-def fetch_orcid_works(orcid, min_year):
+def normalize_contributor_name(raw_name):
+    """Normalize ORCID/Crossref contributor strings, flipping 'Last, First' into 'First Last'."""
+    if not raw_name:
+        return ""
+    name = re.sub(r"[\u2010\u2011\u2012\u2013\u2014]", "-", str(raw_name))
+    name = re.sub(r"\s+", " ", name).strip()
+    if name.count(",") == 1:
+        last_part, first_part = [p.strip() for p in name.split(",", 1)]
+        if last_part and first_part:
+            name = f"{first_part} {last_part}"
+    return name
+
+
+def fetch_orcid_work_contributors(orcid, put_codes):
+    """Batch-fetch contributor lists from ORCID v3.0 bulk work endpoint (up to 50 per call)."""
+    contributors_by_code = {}
+    unique_codes = [str(c) for c in dict.fromkeys(put_codes) if c is not None]
+    for i in range(0, len(unique_codes), 50):
+        batch = unique_codes[i : i + 50]
+        url = f"https://pub.orcid.org/v3.0/{orcid}/works/{','.join(batch)}"
+        data = http_get_json(url)
+        if not data or not isinstance(data.get("bulk"), list):
+            continue
+        for entry in data["bulk"]:
+            work = entry.get("work") if isinstance(entry, dict) else None
+            if not work or work.get("put-code") is None:
+                continue
+            raw_contribs = (work.get("contributors") or {}).get("contributor") or []
+            names = []
+            for c in raw_contribs:
+                credit = (c.get("credit-name") or {}).get("value") if isinstance(c, dict) else None
+                cleaned = normalize_contributor_name(credit)
+                if cleaned and cleaned not in names:
+                    names.append(cleaned)
+            contributors_by_code[str(work["put-code"])] = names
+        time.sleep(0.1)
+    return contributors_by_code
+
+
+def fetch_crossref_authors(doi):
+    """Fetch complete author list for a DOI from Crossref REST API as fallback."""
+    if not doi:
+        return []
+    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='')}"
+    data = http_get_json(url)
+    msg = (data or {}).get("message") if isinstance(data, dict) else None
+    if not isinstance(msg, dict):
+        return []
+    authors = []
+    for a in msg.get("author") or []:
+        if not isinstance(a, dict):
+            continue
+        given = (a.get("given") or "").strip()
+        family = (a.get("family") or "").strip()
+        raw = f"{given} {family}".strip() if (given or family) else (a.get("name") or "").strip()
+        cleaned = normalize_contributor_name(raw)
+        if cleaned and cleaned not in authors:
+            authors.append(cleaned)
+    return authors
+
+
+def detect_dslab_authors_from_list(authors, active_members, fallback_name=None):
+    """Match all active DSLAB members present in an author list."""
+    found = []
+    if fallback_name:
+        merge_dslab_authors(found, [fallback_name])
+    for a in authors or []:
+        matched = is_dslab_member(a, active_members)
+        if matched:
+            merge_dslab_authors(found, [matched])
+    return found
+
+
+def fetch_orcid_works(orcid, min_year, include_contributors=True):
     url = f"https://pub.orcid.org/v3.0/{orcid}/works"
     data = http_get_json(url)
     if not data:
         return []
     groups = data.get("group", [])
     results = []
+    put_codes = []
     for g in groups:
-        for summary in g.get("work-summary", []):
-            pub_date = summary.get("publication-date") or {}
-            year_val = pub_date.get("year", {}).get("value") if pub_date.get("year") else None
-            try:
-                year = int(year_val) if year_val else None
-            except:
-                year = None
+        summaries = g.get("work-summary", [])
+        if not summaries:
+            continue
+        # Use preferred summary (first item in each ORCID deduplicated group)
+        summary = summaries[0]
+        pub_date = summary.get("publication-date") or {}
+        year_val = pub_date.get("year", {}).get("value") if pub_date.get("year") else None
+        try:
+            year = int(year_val) if year_val else None
+        except Exception:
+            year = None
 
-            if year is not None and year < min_year:
-                continue
+        if year is not None and year < min_year:
+            continue
 
-            # Extract DOI
-            ext_ids = summary.get("external-ids", {}).get("external-id", [])
-            doi = None
-            for ext in ext_ids:
+        # Extract DOI across summaries in the group if missing from the first
+        doi = None
+        for s in summaries:
+            for ext in (s.get("external-ids") or {}).get("external-id", []):
                 if ext.get("external-id-type", "").lower() == "doi":
                     doi = normalize_doi(ext.get("external-id-value", ""))
-                    break
+                    if doi:
+                        break
+            if doi:
+                break
 
-            title = summary.get("title", {}).get("title", {}).get("value")
-            work_type = summary.get("type")
-            journal = summary.get("journal-title", {}).get("value") if summary.get("journal-title") else None
+        put_code = summary.get("put-code")
+        if put_code is not None:
+            put_codes.append(str(put_code))
 
-            results.append({
-                "year": year,
-                "doi": doi,
-                "title": title,
-                "type": work_type,
-                "journal": journal
-            })
+        title = summary.get("title", {}).get("title", {}).get("value")
+        work_type = summary.get("type")
+        journal = summary.get("journal-title", {}).get("value") if summary.get("journal-title") else None
+
+        results.append({
+            "put_code": str(put_code) if put_code is not None else None,
+            "year": year,
+            "doi": doi,
+            "title": title,
+            "type": work_type,
+            "journal": journal,
+            "authors": [],
+        })
+
+    if include_contributors and put_codes:
+        contribs_map = fetch_orcid_work_contributors(orcid, put_codes)
+        for r in results:
+            pc = r.get("put_code")
+            if pc and pc in contribs_map:
+                r["authors"] = contribs_map[pc]
+
     return results
 
 
@@ -499,6 +594,10 @@ def is_dslab_member(author_name, active_members):
             first_initial = tokens[0][0]
             primary_surname = surnames[0]
             if primary_surname in a_clean and (tokens[0] in a_clean or re.search(r"\b" + first_initial + r"[\.\s]", a_clean)):
+                return m_name
+
+            # First name + second surname (e.g. "Emilio L. Cano", "Ruben R. Fernandez", "Javier M. Moguerza")
+            if len(surnames) >= 2 and tokens[0] in a_clean and surnames[1] in a_clean:
                 return m_name
         elif len(tokens) == 2:
             if all(t in a_clean for t in tokens):
@@ -755,6 +854,7 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
         log(f"   -> Retained {valid_oa_count} validated OpenAlex works")
 
         # Process ORCID works to catch any publications missing in OpenAlex
+        # and enrich incomplete author lists from ORCID bulk contributors
         for ow in orcid_works:
             y = ow["year"]
             if y is not None and y < start_year:
@@ -764,25 +864,33 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
             if not title:
                 continue
             norm_t = normalize_title(title)
+            ow_authors = ow.get("authors") or []
+            ow_dslab = detect_dslab_authors_from_list(ow_authors, active_members, fallback_name=name)
 
             # Check if already present
+            existing = None
             if doi and doi in pubs_by_doi:
-                merge_dslab_authors(pubs_by_doi[doi].setdefault("dslab_authors", []), [name])
-                continue
-            if norm_t and norm_t in pubs_by_title:
-                merge_dslab_authors(pubs_by_title[norm_t].setdefault("dslab_authors", []), [name])
+                existing = pubs_by_doi[doi]
+            elif norm_t and norm_t in pubs_by_title:
+                existing = pubs_by_title[norm_t]
+
+            if existing is not None:
+                if len(ow_authors) > len(existing.get("authors") or []):
+                    existing["authors"] = ow_authors
+                merge_dslab_authors(existing.setdefault("dslab_authors", []), ow_dslab)
                 continue
 
             # New DOI or title found in ORCID
             quartile, ranked_type = find_ranking_for_journal(ow["journal"], None, y, journal_rankings)
             work_type = determine_work_type(ow["type"], ow["journal"], "journal", ranked_type)
 
+            final_authors = ow_authors if ow_authors else [name]
             item = {
                 "title": title,
                 "doi": doi,
                 "year": y,
                 "publication_date": f"{y}-01-01" if y else None,
-                "authors": [name],
+                "authors": final_authors,
                 "journal": ow["journal"],
                 "source_type": "journal" if ow["type"] == "journal-article" else ow["type"],
                 "work_type": work_type,
@@ -793,7 +901,7 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
                 "pdf_url": None,
                 "is_oa": False,
                 "cited_by_count": 0,
-                "dslab_authors": [name]
+                "dslab_authors": ow_dslab
             }
 
             if doi:
@@ -859,6 +967,15 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
         if not w.get("keywords") or not isinstance(w["keywords"], list):
             w["keywords"] = []
 
+        # Fallback to Crossref for single-author works with a DOI (fixes incomplete OpenAlex authorships)
+        if len(w.get("authors") or []) <= 1 and w.get("doi"):
+            cr_authors = fetch_crossref_authors(w["doi"])
+            if len(cr_authors) > len(w.get("authors") or []):
+                w["authors"] = cr_authors
+                cr_dslab = detect_dslab_authors_from_list(cr_authors, active_members)
+                merge_dslab_authors(w.setdefault("dslab_authors", []), cr_dslab)
+                time.sleep(0.1)
+
         # Deduplicate dslab_authors preserving canonical normalized names
         if w.get("dslab_authors"):
             deduped_dslab = []
@@ -912,6 +1029,85 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
     return clean_works
 
 
+def repair_existing_authors(start_year=DEFAULT_START_YEAR):
+    """
+    Non-destructively enrich incomplete author lists in existing publications.json
+    using ORCID bulk work contributors and Crossref DOI metadata.
+    """
+    active_members = extract_active_members()
+    pubs = load_existing_publications()
+    if not pubs:
+        log("No existing publications found to repair.")
+        return []
+
+    by_doi = {}
+    by_title = {}
+    for p in pubs:
+        d = normalize_doi(p.get("doi"))
+        nt = normalize_title(p.get("title"))
+        if d:
+            by_doi[d] = p
+        if nt:
+            by_title[nt] = p
+
+    repaired_orcid = 0
+    for idx, m in enumerate(active_members):
+        orcid = m.get("orcid")
+        name = m["name"]
+        if not orcid:
+            continue
+        log(f"[{idx+1}/{len(active_members)}] Checking ORCID contributors for {name} ({orcid})...")
+        ow_list = fetch_orcid_works(orcid, start_year, include_contributors=True)
+        for ow in ow_list:
+            ow_authors = ow.get("authors") or []
+            if len(ow_authors) <= 1:
+                continue
+            d = ow.get("doi")
+            nt = normalize_title(ow.get("title"))
+            target = (by_doi.get(d) if d else None) or (by_title.get(nt) if nt else None)
+            if not target:
+                continue
+            if len(ow_authors) > len(target.get("authors") or []):
+                old_len = len(target.get("authors") or [])
+                target["authors"] = ow_authors
+                new_dslab = detect_dslab_authors_from_list(ow_authors, active_members, fallback_name=name)
+                merge_dslab_authors(target.setdefault("dslab_authors", []), new_dslab)
+                repaired_orcid += 1
+                log(f"   [ORCID] '{target['title'][:58]}': {old_len} -> {len(ow_authors)} authors")
+        time.sleep(0.15)
+
+    repaired_crossref = 0
+    for p in pubs:
+        if len(p.get("authors") or []) <= 1 and p.get("doi"):
+            cr_authors = fetch_crossref_authors(p["doi"])
+            if len(cr_authors) > len(p.get("authors") or []):
+                old_len = len(p.get("authors") or [])
+                p["authors"] = cr_authors
+                new_dslab = detect_dslab_authors_from_list(cr_authors, active_members)
+                merge_dslab_authors(p.setdefault("dslab_authors", []), new_dslab)
+                repaired_crossref += 1
+                log(f"   [CROSSREF] '{p['title'][:58]}': {old_len} -> {len(cr_authors)} authors")
+            time.sleep(0.1)
+
+    # Re-detect DSLAB authors across all works using improved compound-name matching
+    for p in pubs:
+        matched_dslab = detect_dslab_authors_from_list(p.get("authors") or [], active_members)
+        if matched_dslab:
+            merge_dslab_authors(p.setdefault("dslab_authors", []), matched_dslab)
+
+    out_path = "src/data/publications/publications.json"
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(pubs, f, indent=2, ensure_ascii=False)
+
+    remaining_single = sum(1 for p in pubs if len(p.get("authors") or []) <= 1)
+    log(
+        f"Author repair complete! Preserved {len(pubs)} works | "
+        f"Repaired via ORCID: {repaired_orcid} | Repaired via Crossref: {repaired_crossref} | "
+        f"Remaining single-author works: {remaining_single}"
+    )
+    return pubs
+
+
 def main():
     parser = argparse.ArgumentParser(description="Update DSLab publications from OpenAlex and ORCID.")
     parser.add_argument(
@@ -923,6 +1119,11 @@ def main():
         "--authors-only",
         action="store_true",
         help="Refresh only src/data/publications/authors_metrics.json from OpenAlex"
+    )
+    parser.add_argument(
+        "--repair-authors",
+        action="store_true",
+        help="Enrich incomplete author lists in existing publications.json via ORCID bulk + Crossref"
     )
     parser.add_argument(
         "--days",
@@ -941,6 +1142,10 @@ def main():
     if args.authors_only:
         active_members = extract_active_members()
         build_authors_metrics(active_members)
+        return
+
+    if args.repair_authors:
+        repair_existing_authors(start_year=args.start_year)
         return
 
     build_publications_pipeline(
