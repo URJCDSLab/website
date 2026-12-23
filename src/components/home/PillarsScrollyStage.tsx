@@ -44,8 +44,8 @@ function buildChapters(metrics: PillarsMetrics): PillarChapter[] {
       ],
       primaryLink: { label: "Research lines", href: "/research/" },
       secondaryLink: {
-        label: `Explore ${metrics.researchProjectsCount} research projects`,
-        href: "/research/projects/",
+        label: `Publications & metrics (${metrics.publicationsCount})`,
+        href: "/research/publications/",
       },
       copyAnimClass: "pillar-copy-1",
       visualAnimClass: "pillar-visual-1",

@@ -141,6 +141,7 @@ def extract_active_members(team_json_path="src/data/team.json"):
         scholar = scholar_match.group(1) if scholar_match else None
 
         members.append({
+            "id": member.get("id"),
             "name": name,
             "orcid": orcid,
             "scholar": scholar
@@ -268,6 +269,147 @@ def fetch_openalex_works(orcid, from_date_str):
     if not data:
         return []
     return data.get("results", [])
+
+
+def fetch_openalex_author_profile(orcid):
+    """Fetch public career-level bibliometric indicators for an author from OpenAlex by ORCID."""
+    url = f"https://api.openalex.org/authors/https://orcid.org/{orcid}"
+    data = http_get_json(url)
+    if not data or not isinstance(data, dict) or not data.get("id"):
+        return None
+
+    summary = data.get("summary_stats") or {}
+    raw_counts = data.get("counts_by_year") or []
+    counts_by_year = []
+    for entry in raw_counts:
+        if not isinstance(entry, dict) or entry.get("year") is None:
+            continue
+        counts_by_year.append({
+            "year": int(entry["year"]),
+            "works_count": int(entry.get("works_count") or 0),
+            "oa_works_count": int(entry.get("oa_works_count") or 0),
+            "cited_by_count": int(entry.get("cited_by_count") or 0),
+        })
+    counts_by_year.sort(key=lambda x: x["year"], reverse=True)
+
+    two_yr = summary.get("2yr_mean_citedness")
+    return {
+        "openalex_id": data.get("id"),
+        "display_name": data.get("display_name"),
+        "h_index": int(summary.get("h_index") or 0),
+        "i10_index": int(summary.get("i10_index") or 0),
+        "two_yr_mean_citedness": round(float(two_yr), 2) if two_yr is not None else None,
+        "works_count": int(data.get("works_count") or 0),
+        "cited_by_count": int(data.get("cited_by_count") or 0),
+        "counts_by_year": counts_by_year,
+    }
+
+
+def extract_work_countries(work):
+    """Extract sorted unique ISO-2 country codes from OpenAlex authorships."""
+    codes = set()
+    for a in work.get("authorships", []) or []:
+        for c in (a.get("countries") or []):
+            if c and isinstance(c, str):
+                codes.add(c.strip().upper())
+        for inst in (a.get("institutions") or []):
+            cc = inst.get("country_code") if isinstance(inst, dict) else None
+            if cc and isinstance(cc, str):
+                codes.add(cc.strip().upper())
+    return sorted(codes)
+
+
+def extract_dslab_author_roles(work, active_members):
+    """Extract per-DSLab-member authorship position (first/middle/last) and corresponding flag."""
+    roles = {}
+    orcid_to_member = {
+        f"https://orcid.org/{m['orcid']}": m
+        for m in active_members
+        if m.get("orcid") and m.get("id")
+    }
+    name_to_member = {m["name"]: m for m in active_members if m.get("id")}
+
+    for a in work.get("authorships", []) or []:
+        auth = a.get("author") or {}
+        auth_orcid = auth.get("orcid")
+        matched = orcid_to_member.get(auth_orcid) if auth_orcid else None
+
+        if not matched:
+            a_name = auth.get("display_name") or a.get("raw_author_name") or ""
+            matched_name = is_dslab_member(a_name, active_members)
+            if matched_name:
+                matched = name_to_member.get(matched_name)
+
+        if matched and matched.get("id"):
+            pos = a.get("author_position")
+            if pos not in ("first", "middle", "last"):
+                pos = "middle"
+            is_corr = bool(a.get("is_corresponding", False))
+            existing = roles.get(matched["id"])
+            if not existing:
+                roles[matched["id"]] = {
+                    "position": pos,
+                    "is_corresponding": is_corr,
+                }
+            else:
+                existing["is_corresponding"] = existing["is_corresponding"] or is_corr
+
+    return roles
+
+
+def build_authors_metrics(active_members, out_path="src/data/publications/authors_metrics.json"):
+    """Fetch and persist OpenAlex career-level metrics for all active members with an ORCID."""
+    log("Fetching OpenAlex author profiles for active members...")
+    existing_authors = {}
+    if os.path.exists(out_path):
+        try:
+            with open(out_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict) and isinstance(loaded.get("authors"), dict):
+                    existing_authors = loaded["authors"]
+        except Exception as e:
+            log(f"Warning: could not read existing {out_path}: {e}")
+
+    authors_out = {}
+    for idx, m in enumerate(active_members):
+        member_id = m.get("id")
+        name = m["name"]
+        orcid = m.get("orcid")
+        if not member_id or not orcid:
+            continue
+
+        profile = fetch_openalex_author_profile(orcid)
+        if profile:
+            authors_out[member_id] = {
+                "id": member_id,
+                "name": name,
+                "orcid": orcid,
+                **profile,
+            }
+            log(
+                f"   [{idx+1}/{len(active_members)}] {name}: "
+                f"h={profile['h_index']}, i10={profile['i10_index']}, "
+                f"cites={profile['cited_by_count']}, works={profile['works_count']}"
+            )
+        elif member_id in existing_authors:
+            authors_out[member_id] = existing_authors[member_id]
+            log(f"   [{idx+1}/{len(active_members)}] {name}: OpenAlex lookup failed, kept cached entry")
+        else:
+            log(f"   [{idx+1}/{len(active_members)}] {name}: No OpenAlex author profile found for {orcid}")
+
+        time.sleep(0.15)
+
+    payload = {
+        "generated_at": datetime.date.today().isoformat(),
+        "source": "OpenAlex",
+        "authors": authors_out,
+    }
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+
+    log(f"Successfully saved {len(authors_out)} author profiles to {out_path}!")
+    return payload
 
 
 def fetch_orcid_works(orcid, min_year):
@@ -540,6 +682,11 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
                 if matched_member:
                     merge_dslab_authors(dslab_authors, [matched_member])
 
+            oa_info = w.get("open_access") or {}
+            oa_status = oa_info.get("oa_status")
+            countries = extract_work_countries(w)
+            dslab_author_roles = extract_dslab_author_roles(w, active_members)
+
             item = {
                 "title": title,
                 "doi": doi,
@@ -554,7 +701,10 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
                 "keywords": keywords,
                 "landing_page_url": landing_url,
                 "pdf_url": pdf_url,
-                "is_oa": w.get("open_access", {}).get("is_oa", False),
+                "is_oa": oa_info.get("is_oa", False),
+                "oa_status": oa_status,
+                "countries": countries,
+                "dslab_author_roles": dslab_author_roles,
                 "cited_by_count": w.get("cited_by_count", 0),
                 "dslab_authors": dslab_authors
             }
@@ -570,6 +720,20 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
                         existing["keywords"] = keywords
                     if pdf_url and not existing.get("pdf_url"):
                         existing["pdf_url"] = pdf_url
+                    if oa_status and not existing.get("oa_status"):
+                        existing["oa_status"] = oa_status
+                    if countries:
+                        existing["countries"] = sorted(set(existing.get("countries") or []) | set(countries))
+                    if dslab_author_roles:
+                        merged_roles = dict(existing.get("dslab_author_roles") or {})
+                        for mid, rinfo in dslab_author_roles.items():
+                            if mid not in merged_roles:
+                                merged_roles[mid] = rinfo
+                            else:
+                                merged_roles[mid]["is_corresponding"] = bool(
+                                    merged_roles[mid].get("is_corresponding") or rinfo.get("is_corresponding")
+                                )
+                        existing["dslab_author_roles"] = merged_roles
                     existing["cited_by_count"] = max(existing.get("cited_by_count", 0), item["cited_by_count"])
                 else:
                     pubs_by_doi[doi] = item
@@ -577,6 +741,14 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
                 if norm_t in pubs_by_title:
                     existing = pubs_by_title[norm_t]
                     merge_dslab_authors(existing.setdefault("dslab_authors", []), dslab_authors)
+                    if oa_status and not existing.get("oa_status"):
+                        existing["oa_status"] = oa_status
+                    if countries:
+                        existing["countries"] = sorted(set(existing.get("countries") or []) | set(countries))
+                    if dslab_author_roles:
+                        merged_roles = dict(existing.get("dslab_author_roles") or {})
+                        merged_roles.update(dslab_author_roles)
+                        existing["dslab_author_roles"] = merged_roles
                 else:
                     pubs_by_title[norm_t] = item
 
@@ -734,6 +906,9 @@ def build_publications_pipeline(is_full=False, lookback_days=LOOKBACK_DAYS, star
     recent_years = sorted(years.keys(), reverse=True)[:5]
     log(f"  Recent Years: { {y: years[y] for y in recent_years} }")
 
+    # Fetch and save OpenAlex author-level career metrics on every run
+    build_authors_metrics(active_members)
+
     return clean_works
 
 
@@ -743,6 +918,11 @@ def main():
         "--full",
         action="store_true",
         help="Run full historical sync from 2016 onwards instead of incremental"
+    )
+    parser.add_argument(
+        "--authors-only",
+        action="store_true",
+        help="Refresh only src/data/publications/authors_metrics.json from OpenAlex"
     )
     parser.add_argument(
         "--days",
@@ -757,6 +937,11 @@ def main():
         help=f"Minimum publication year (default: {DEFAULT_START_YEAR})"
     )
     args = parser.parse_args()
+
+    if args.authors_only:
+        active_members = extract_active_members()
+        build_authors_metrics(active_members)
+        return
 
     build_publications_pipeline(
         is_full=args.full,

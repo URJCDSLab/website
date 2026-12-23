@@ -47,7 +47,7 @@ export default function ResearchLinesPage() {
               {line.leads.map((lead) => (
                 <Link
                   key={lead.id}
-                  href={`/about/team/#${lead.id}`}
+                  href={`/about/team/?author=${lead.id}`}
                   className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-[#0086BA] dark:hover:text-[#38bdf8] hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                 >
                   {lead.name}

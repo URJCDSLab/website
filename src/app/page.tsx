@@ -9,7 +9,6 @@ import { PillarsScrollyStage } from "@/components/home/PillarsScrollyStage";
 import { GroupCarousel } from "@/components/home/GroupCarousel";
 import { createPageMetadata } from "@/lib/metadata";
 import publicationsData from "@/data/publications/publications.json";
-import publicationsManual from "@/data/publications/publications_manual.json";
 import teamData from "@/data/team.json";
 import researchLines from "@/data/research_lines.json";
 import researchProjects from "@/data/research_projects.json";
@@ -38,7 +37,8 @@ function getGroupPhotos(): string[] {
 
 export default function HomePage() {
   const groupPhotos = getGroupPhotos();
-  const publicationsCount = publicationsData.length + publicationsManual.length;
+  // Manual entries are already merged into publications.json by the ETL pipeline
+  const publicationsCount = publicationsData.length;
   const membersCount =
     teamData.faculty.length +
     teamData.researchers.length +
@@ -111,12 +111,20 @@ export default function HomePage() {
                 </div>
               </dl>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <Link
                   href="/about/team/"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-white bg-[#0074a3] hover:bg-[#005f87] dark:bg-[#38bdf8] dark:hover:bg-[#7dd3fc] dark:text-[#0b0d14] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
                 >
                   <span>Meet the team</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </Link>
+
+                <Link
+                  href="/research/publications/"
+                  className="inline-flex items-center gap-1.5 body-5 text-[#111827] dark:text-[#eef0f5] hover:text-[#0074a3] dark:hover:text-[#38bdf8] transition-colors duration-200"
+                >
+                  <span>Explore publications</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               </div>
