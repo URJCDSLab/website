@@ -3,6 +3,7 @@ import researchProjectsData from "@/data/research_projects.json";
 import { ResearchProject } from "@/types";
 import { ExternalLink, Calendar } from "lucide-react";
 import { createPageMetadata } from "@/lib/metadata";
+import { ThemeLogo } from "@/components/ui/ThemeLogo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Research Projects",
@@ -61,10 +62,11 @@ export default function ResearchProjectsPage() {
 
               <div className="space-y-3 pt-2">
                 {project.fundingLogo && (
-                  <img
+                  <ThemeLogo
                     src={project.fundingLogo}
-                    alt="Funding institution"
-                    className="w-100 h-auto object-contain mx-auto"
+                    alt={`Funding institution for ${project.title}`}
+                    instanceKey={`funding-${project.id}`}
+                    className="w-full h-auto mx-auto"
                   />
                 )}
 

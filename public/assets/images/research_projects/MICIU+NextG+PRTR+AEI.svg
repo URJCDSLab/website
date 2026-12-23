@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Generator: Adobe Illustrator 28.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+<svg class="dslab-svg-miciu-nextg-prtr-aei" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 4511.1 864" style="enable-background:new 0 0 4511.1 864;" xml:space="preserve">
+<style data-dslab-theme="true">.dslab-svg-miciu-nextg-prtr-aei{color-scheme:light dark;--dm-eu-text:#003399;--dm-nextg-text:#000004;}@media (prefers-color-scheme:dark){.dslab-svg-miciu-nextg-prtr-aei{--dm-eu-text:#ffffff;--dm-nextg-text:#e2e8f0;}}@supports (color:light-dark(white,black)){.dslab-svg-miciu-nextg-prtr-aei{--dm-eu-text:light-dark(#003399,#ffffff);--dm-nextg-text:light-dark(#000004,#e2e8f0);}}</style>
 <style type="text/css">
 	.st0{fill:#25589B;}
 	.st1{fill:#FFFFFF;}
 	.st2{fill:#CE0E2D;}
 	.st3{fill:#FFCD00;}
-	.st4{fill:#003399;}
+	.st4{fill:var(--dm-eu-text);}
 	.st4-0{fill:#003399;}
-	.st5{fill:#000004;}
+	.st5{fill:var(--dm-nextg-text);}
 	.st6{fill:#FFEC00;}
 	.st7{fill:#FFDB00;}
 	.st8{fill:#211915;}
