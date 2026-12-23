@@ -118,12 +118,9 @@ function buildJuniorKpiCards(profile: AuthorScientificProfile): KpiCardItem[] {
       accent: "text-amber-600 dark:text-amber-400",
     },
     {
-      label: "First / Corresp.",
+      label: "First author",
       value: String(authorship.firstCount),
-      sub:
-        authorship.correspondingCount > 0
-          ? `${authorship.correspondingCount} corresponding author`
-          : "Lead authorship in DSLAB works",
+      sub: "Lead authorship in DSLAB works",
       accent: "text-indigo-600 dark:text-indigo-400",
     },
     {
@@ -171,7 +168,6 @@ export function AuthorshipAndOpenScienceGrid({ profile }: { profile: AuthorScien
   const roles = [
     { label: "First author", count: authorship.firstCount, color: "bg-[#0086BA]" },
     { label: "Last (senior) author", count: authorship.lastCount, color: "bg-indigo-500" },
-    { label: "Corresponding author", count: authorship.correspondingCount, color: "bg-amber-500" },
     { label: "Co-author", count: authorship.middleCount, color: "bg-slate-400 dark:bg-slate-500" },
   ];
 
@@ -614,7 +610,7 @@ function HighlightedPapersList({ papers }: { papers: AuthorHighlightPaper[] }) {
             role="tooltip"
             className="pointer-events-none absolute left-0 sm:left-1/2 sm:-translate-x-1/2 bottom-full mb-2 z-30 w-64 px-3 py-2 rounded-lg text-[11px] leading-snug font-normal bg-slate-900 dark:bg-slate-800 text-slate-100 border border-slate-700/80 shadow-lg opacity-0 invisible group-hover/tip:opacity-100 group-hover/tip:visible group-focus-within/tip:opacity-100 group-focus-within/tip:visible transition-[opacity,visibility] duration-150"
           >
-            Selected automatically by SJR quartile (Q1–Q4), citation count, lead/corresponding authorship, and recency.
+            Selected automatically by SJR quartile (Q1–Q4), citation count, lead authorship, and recency.
           </span>
         </span>
       </div>
