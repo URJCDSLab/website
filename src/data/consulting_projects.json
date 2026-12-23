@@ -1,5 +1,13 @@
 [
   {
+    "id": "apua-dbms",
+    "title": "Africa Power Utility Database Management System (APUA DBMS)",
+    "client": "MRC-Veolia",
+    "period": "2026 - 2027",
+    "image": "/assets/images/consulting_projects/mrc_apua.jpg",
+    "description": "In collaboration with MRC-Veolia and commissioned by the African Development Bank for the Association of Power Utilities of Africa (APUA), this project develops and implements the Africa Power Utility Database Management System (APUA DBMS). Building on the World Bank's UPBEAT database, DSLAB leads the system design, scalable deployment, security, and dissemination portal, alongside capacity-building training."
+  },
+  {
     "id": "agrocos",
     "title": "AGROCOS",
     "client": "Digitanimal",
