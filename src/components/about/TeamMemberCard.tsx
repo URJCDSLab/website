@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Mail } from "lucide-react";
-import { TeamMember } from "@/types";
+import { BarChart3, Mail } from "lucide-react";
+import { AuthorScientificProfile, TeamMember } from "@/types";
 
 function GoogleScholarIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -30,7 +30,90 @@ function InitialsAvatar({ initials }: { initials: string }) {
   );
 }
 
-export function TeamMemberCard({ member }: { member: TeamMember }) {
+function TeamMemberPapersPill({
+  profile,
+}: {
+  profile?: AuthorScientificProfile;
+}) {
+  if (!profile?.hasScientificData) return null;
+
+  const works = profile.dslabStats.totalWorks;
+  const label =
+    works > 0 ? `${works} ${works === 1 ? "paper" : "papers"}` : "Profile";
+
+  return (
+    <span
+      className="h-8 px-2.5 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-[#0086BA] group-hover:text-white dark:group-hover:bg-[#38bdf8] dark:group-hover:text-[#0b0d14] transition-colors duration-200 shadow-sm shrink-0"
+      title="View scientific profile"
+    >
+      <BarChart3 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
+    </span>
+  );
+}
+
+function TeamMemberActionsRow({
+  member,
+  fullName,
+  profile,
+}: {
+  member: TeamMember;
+  fullName: string;
+  profile?: AuthorScientificProfile;
+}) {
+  return (
+    <div className="mt-auto pt-4 flex flex-wrap items-center justify-center gap-2">
+      {member.email && (
+        <a
+          href={`mailto:${member.email}`}
+          aria-label={`Email ${fullName}`}
+          className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-white hover:bg-[#0086BA] transition-colors duration-200 shadow-sm shrink-0"
+          title={member.email}
+        >
+          <Mail className="w-4 h-4" />
+        </a>
+      )}
+
+      {member.scholar && (
+        <a
+          href={member.scholar}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Google Scholar of ${fullName}`}
+          className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-[#4285F4]/10 dark:bg-[#4285F4]/20 text-[#4285F4] hover:bg-[#4285F4] hover:text-white transition-colors duration-200 shadow-sm shrink-0"
+          title="Google Scholar"
+        >
+          <GoogleScholarIcon className="w-4 h-4" />
+        </a>
+      )}
+
+      {member.orcid && (
+        <a
+          href={member.orcid}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`ORCID of ${fullName}`}
+          className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-[#A6CE39]/15 dark:bg-[#A6CE39]/25 text-[#A6CE39] hover:bg-[#A6CE39] hover:text-white transition-colors duration-200 shadow-sm shrink-0"
+          title={`ORCID: ${member.orcid}`}
+        >
+          <OrcidIcon className="w-4 h-4" />
+        </a>
+      )}
+
+      <TeamMemberPapersPill profile={profile} />
+    </div>
+  );
+}
+
+export function TeamMemberCard({
+  member,
+  profile,
+  onOpenProfile,
+}: {
+  member: TeamMember;
+  profile?: AuthorScientificProfile;
+  onOpenProfile?: (memberId: string) => void;
+}) {
   const [isTargeted, setIsTargeted] = React.useState(false);
   const [frontError, setFrontError] = React.useState(false);
   const [backError, setBackError] = React.useState(false);
@@ -86,10 +169,14 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
     return () => clearTimeout(timer);
   }, [isTargeted]);
 
+  const canOpenProfile = Boolean(profile?.hasScientificData && onOpenProfile);
+
   return (
     <div
       id={member.id}
-      className={`group scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border p-6 flex flex-col items-center text-center transition-[box-shadow,border-color,transform,ring-color] duration-700 ${
+      className={`relative group scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 border p-6 flex flex-col items-center text-center transition-[box-shadow,border-color,transform,ring-color] duration-700 ${
+        canOpenProfile ? "cursor-pointer hover:border-[#0086BA]/50 dark:hover:border-[#38bdf8]/50" : ""
+      } ${
         isTargeted
           ? "ring-4 ring-[#0086BA] ring-offset-4 ring-offset-white dark:ring-offset-slate-900 shadow-2xl scale-[1.03] border-[#0086BA] animate-pulse"
           : "border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl"
@@ -134,9 +221,21 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
         </div>
       </div>
 
-      {/* Name and Titles */}
+      {/* Name and Titles (stretched button covers the full card cleanly) */}
       <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#0086BA] transition-colors">
-        {fullName}
+        {canOpenProfile ? (
+          <button
+            type="button"
+            onClick={() => onOpenProfile!(member.id)}
+            aria-haspopup="dialog"
+            aria-label={`Open scientific profile of ${fullName}`}
+            className="before:content-[''] before:absolute before:inset-0 before:rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:before:ring-2 focus-visible:before:ring-[#0086BA]"
+          >
+            {fullName}
+          </button>
+        ) : (
+          fullName
+        )}
       </h3>
 
       {member.title && (
@@ -159,45 +258,12 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
         </p>
       )}
 
-      {/* Social / Academic badges */}
-      <div className="mt-auto pt-4 flex items-center justify-center gap-3">
-        {member.email && (
-          <a
-            href={`mailto:${member.email}`}
-            aria-label={`Email ${fullName}`}
-            className="w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-white hover:bg-[#0086BA] transition-colors duration-200 shadow-sm"
-            title={member.email}
-          >
-            <Mail className="w-4 h-4" />
-          </a>
-        )}
-
-        {member.scholar && (
-          <a
-            href={member.scholar}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Google Scholar of ${fullName}`}
-            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#4285F4]/10 dark:bg-[#4285F4]/20 text-[#4285F4] hover:bg-[#4285F4] hover:text-white transition-colors duration-200 shadow-sm"
-            title="Google Scholar"
-          >
-            <GoogleScholarIcon className="w-4 h-4" />
-          </a>
-        )}
-
-        {member.orcid && (
-          <a
-            href={member.orcid}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`ORCID of ${fullName}`}
-            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#A6CE39]/15 dark:bg-[#A6CE39]/25 text-[#A6CE39] hover:bg-[#A6CE39] hover:text-white transition-colors duration-200 shadow-sm"
-            title={`ORCID: ${member.orcid}`}
-          >
-            <OrcidIcon className="w-4 h-4" />
-          </a>
-        )}
-      </div>
+      {/* Social / Academic badges & integrated papers pill */}
+      <TeamMemberActionsRow
+        member={member}
+        fullName={fullName}
+        profile={profile}
+      />
     </div>
   );
 }

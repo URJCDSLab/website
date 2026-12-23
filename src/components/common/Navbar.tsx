@@ -11,6 +11,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { formatPublicationsFloorCount } from "@/lib/publications";
 
 interface NavSubChild {
   label: string;
@@ -32,52 +33,59 @@ interface NavItem {
   children?: NavChild[];
 }
 
-const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
-  {
-    label: "About",
-    children: [
-      { label: "About us", href: "/about/", desc: "Who we are and our institutional mission" },
-      { label: "Team", href: "/about/team/", desc: "Faculty, researchers, and contributors" },
-      { label: "Collaboration", href: "/collaboration/", desc: "Partner with us or join our lab" },
-    ],
-  },
-  {
-    label: "Education",
-    children: [
-      { label: "Learning resources", href: "/education/", desc: "Books, open R packages, slides, and tutorials" },
-      { label: "Training", href: "/education/training/", desc: "Specialized courses and professional workshops" },
-      { label: "Practicum", href: "/education/practicum/", desc: "University internships and student projects" },
-      {
-        label: "Teaching innovation",
-        desc: "Pedagogical tools and gamified experiences",
-        children: [
-          { label: "DSLAB-TI", href: "/education/dslab-ti/", desc: "Virtual labs and educational initiatives" },
-          { label: "¡CONECTA!", href: "/education/conecta/", desc: "Interactive educational network game" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Research",
-    children: [
-      { label: "Research lines", href: "/research/", desc: "Optimization, ML foundations, and complexity" },
-      { label: "Research projects", href: "/research/projects/", desc: "Competitive public and national grants" },
-      { label: "Research partners", href: "/research/partners/", desc: "Academic and scientific institutions" },
-      { label: "Publications", href: "/research/publications/", desc: "490+ papers with SJR quartiles and topics" },
-    ],
-  },
-  {
-    label: "Consulting",
-    children: [
-      { label: "Consulting projects", href: "/consulting/", desc: "Applied data science for industry" },
-      { label: "Clients", href: "/consulting/clients/", desc: "Companies and organizations we work with" },
-    ],
-  },
-  { label: "Apps", href: "https://dslabapps.es/", external: true },
-  { label: "Blog", href: "/blog/" },
-  { label: "Contact", href: "/contact/" },
-];
+function buildNavItems(publicationsCount: number): NavItem[] {
+  const pubBadge = formatPublicationsFloorCount(publicationsCount, 10);
+  return [
+    { label: "Home", href: "/" },
+    {
+      label: "About",
+      children: [
+        { label: "About us", href: "/about/", desc: "Who we are and our institutional mission" },
+        { label: "Team", href: "/about/team/", desc: "Faculty, researchers, and contributors" },
+        { label: "Collaboration", href: "/collaboration/", desc: "Partner with us or join our lab" },
+      ],
+    },
+    {
+      label: "Education",
+      children: [
+        { label: "Learning resources", href: "/education/", desc: "Books, open R packages, slides, and tutorials" },
+        { label: "Training", href: "/education/training/", desc: "Specialized courses and professional workshops" },
+        { label: "Practicum", href: "/education/practicum/", desc: "University internships and student projects" },
+        {
+          label: "Teaching innovation",
+          desc: "Pedagogical tools and gamified experiences",
+          children: [
+            { label: "DSLAB-TI", href: "/education/dslab-ti/", desc: "Virtual labs and educational initiatives" },
+            { label: "¡CONECTA!", href: "/education/conecta/", desc: "Interactive educational network game" },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Research",
+      children: [
+        { label: "Research lines", href: "/research/", desc: "Optimization, ML foundations, and complexity" },
+        { label: "Research projects", href: "/research/projects/", desc: "Competitive public and national grants" },
+        { label: "Research partners", href: "/research/partners/", desc: "Academic and scientific institutions" },
+        {
+          label: "Publications",
+          href: "/research/publications/",
+          desc: `${pubBadge} papers with SJR quartiles and author metrics`,
+        },
+      ],
+    },
+    {
+      label: "Consulting",
+      children: [
+        { label: "Consulting projects", href: "/consulting/", desc: "Applied data science for industry" },
+        { label: "Clients", href: "/consulting/clients/", desc: "Companies and organizations we work with" },
+      ],
+    },
+    { label: "Apps", href: "https://dslabapps.es/", external: true },
+    { label: "Blog", href: "/blog/" },
+    { label: "Contact", href: "/contact/" },
+  ];
+}
 
 function isPathMatch(pathname: string, href?: string): boolean {
   if (!href) return false;
@@ -271,6 +279,7 @@ function DesktopDropdown({
 }
 
 interface MobileNavDrawerProps {
+  navItems: NavItem[];
   pathname: string;
   openDropdown: string | null;
   openSubDropdown: string | null;
@@ -279,6 +288,7 @@ interface MobileNavDrawerProps {
 }
 
 function MobileNavDrawer({
+  navItems,
   pathname,
   openDropdown,
   openSubDropdown,
@@ -415,8 +425,9 @@ function MobileNavDrawer({
   );
 }
 
-export function Navbar() {
+export function Navbar({ publicationsCount = 500 }: { publicationsCount?: number }) {
   const pathname = usePathname();
+  const navItems = React.useMemo(() => buildNavItems(publicationsCount), [publicationsCount]);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [openDropdown, setOpenDropdown] = React.useState<string | null>(null);
   const [openSubDropdown, setOpenSubDropdown] = React.useState<string | null>(null);
@@ -583,6 +594,7 @@ export function Navbar() {
 
       {mobileOpen && (
         <MobileNavDrawer
+          navItems={navItems}
           pathname={pathname}
           openDropdown={openDropdown}
           openSubDropdown={openSubDropdown}

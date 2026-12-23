@@ -15,6 +15,11 @@ export interface TeamMember {
   orcid?: string;
 }
 
+export interface AuthorRoleMeta {
+  position: "first" | "middle" | "last";
+  is_corresponding?: boolean;
+}
+
 export interface Publication {
   id?: string;
   title: string;
@@ -31,8 +36,132 @@ export interface Publication {
   landing_page_url?: string | null;
   keywords?: string[];
   is_oa?: boolean;
+  oa_status?: string | null;
+  countries?: string[];
+  dslab_author_roles?: Record<string, AuthorRoleMeta>;
   cited_by_count?: number;
   dslab_authors?: string[];
+}
+
+export interface OpenAlexYearCount {
+  year: number;
+  works_count: number;
+  oa_works_count: number;
+  cited_by_count: number;
+}
+
+export interface AuthorOpenAlexMetrics {
+  id: string;
+  name: string;
+  orcid: string;
+  openalex_id: string;
+  display_name?: string;
+  h_index: number;
+  i10_index: number;
+  two_yr_mean_citedness: number | null;
+  works_count: number;
+  cited_by_count: number;
+  counts_by_year: OpenAlexYearCount[];
+}
+
+export interface AuthorsMetricsDataset {
+  generated_at: string;
+  source: string;
+  authors: Record<string, AuthorOpenAlexMetrics>;
+}
+
+export interface AuthorHighlightPaper {
+  title: string;
+  year: number;
+  journal?: string | null;
+  quartile?: string | null;
+  work_type?: string;
+  cited_by_count: number;
+  is_oa: boolean;
+  doi?: string | null;
+  landing_page_url?: string | null;
+  position: "first" | "middle" | "last";
+  isCorresponding: boolean;
+}
+
+export interface AuthorJournalStat {
+  journal: string;
+  count: number;
+  bestQuartile: string | null;
+}
+
+export interface AuthorCollaboratorStat {
+  id: string;
+  name: string;
+  photo: string;
+  role: string;
+  count: number;
+}
+
+export interface AuthorYearStat {
+  year: number;
+  total: number;
+  q1: number;
+  citations: number;
+}
+
+export interface AuthorScientificProfile {
+  member: TeamMember;
+  fullName: string;
+  category: "faculty" | "researchers" | "affiliated";
+  hasScientificData: boolean;
+  isSeniorProfile: boolean;
+  openAlex: {
+    openalexId: string;
+    hIndex: number;
+    i10Index: number;
+    twoYrMeanCitedness: number | null;
+    careerWorksCount: number;
+    careerCitedByCount: number;
+  } | null;
+  dslabStats: {
+    totalWorks: number;
+    journalCount: number;
+    conferenceCount: number;
+    otherCount: number;
+    q1Count: number;
+    q2Count: number;
+    q3Count: number;
+    q4Count: number;
+    q1Share: number;
+    oaCount: number;
+    oaRate: number;
+    dslabCitations: number;
+    firstYear: number | null;
+    latestYear: number | null;
+  };
+  authorship: {
+    firstCount: number;
+    lastCount: number;
+    correspondingCount: number;
+    middleCount: number;
+  };
+  openAccessBreakdown: {
+    gold: number;
+    hybrid: number;
+    green: number;
+    bronze: number;
+    diamond: number;
+    closed: number;
+  };
+  international: {
+    count: number;
+    rate: number;
+    countries: string[];
+  };
+  yearlySeries: AuthorYearStat[];
+  topJournals: AuthorJournalStat[];
+  topTopics: { topic: string; count: number }[];
+  researchLines: { id: string; title: string }[];
+  dslabCollaborators: AuthorCollaboratorStat[];
+  externalCoauthorsCount: number;
+  highlightedPapers: AuthorHighlightPaper[];
+  metricsGeneratedAt: string | null;
 }
 
 export interface ResearchLineItem {

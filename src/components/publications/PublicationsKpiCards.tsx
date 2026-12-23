@@ -74,9 +74,8 @@ function SparklineChart({
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={gradientFrom} stopOpacity={0.45} />
-          <stop offset="70%" stopColor={gradientTo} stopOpacity={0.12} />
-          <stop offset="100%" stopColor={gradientTo} stopOpacity={0.0} />
+          <stop offset="0%" stopColor={gradientFrom} stopOpacity={0.42} />
+          <stop offset="100%" stopColor={gradientTo} stopOpacity={0.16} />
         </linearGradient>
       </defs>
 
@@ -152,7 +151,7 @@ export function PublicationsKpiCards({
             gradientId="sparkline-q1"
             lineColor="#F59E0B"
             gradientFrom="#F59E0B"
-            gradientTo="#10B981"
+            gradientTo="#F59E0B"
           />
         </div>
       </div>

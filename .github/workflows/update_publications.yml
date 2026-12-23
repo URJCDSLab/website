@@ -44,7 +44,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/publications/publications.json src/data/publications/journal_rankings.json src/data/publications/publications_manual.json
+          git add src/data/publications/publications.json src/data/publications/authors_metrics.json src/data/publications/journal_rankings.json src/data/publications/publications_manual.json
           if git diff --staged --quiet; then
             echo "No changes detected in publications data."
           else

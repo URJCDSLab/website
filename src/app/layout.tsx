@@ -3,7 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/common/ThemeProvider";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
+import rawPubs from "@/data/publications/publications.json";
 import "./globals.css";
+
+const publicationsCount = rawPubs.length;
 
 const geist = Geist({
   subsets: ["latin"],
@@ -94,7 +97,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <Navbar />
+          <Navbar publicationsCount={publicationsCount} />
           <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
             {children}
           </main>
