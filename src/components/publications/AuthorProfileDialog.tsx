@@ -89,9 +89,12 @@ export function AuthorProfileDialog({
   const handleFilterClick = React.useCallback(() => {
     if (!profile) return;
     const id = profile.member.id;
-    handleRequestClose();
     onFilterInPublications?.(id);
-  }, [profile, handleRequestClose, onFilterInPublications]);
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+  }, [profile, onFilterInPublications]);
 
   return (
     <dialog
@@ -210,7 +213,6 @@ export function AuthorProfileDialog({
           <CollaboratorsAndTopicsSection
             profile={profile}
             onSelectAuthor={onSelectAuthor}
-            onCloseDialog={handleRequestClose}
           />
 
           {/* Footer: Data attribution + CTA */}
@@ -235,7 +237,6 @@ export function AuthorProfileDialog({
               ) : (
                 <Link
                   href={`/research/publications/?author=${profile.member.id}`}
-                  onClick={handleRequestClose}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#0086BA] hover:bg-[#006d96] transition-colors shrink-0"
                 >
                   <span>

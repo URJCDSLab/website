@@ -466,11 +466,9 @@ function formatShortCoauthorName(fullName: string): string {
 export function CollaboratorsAndTopicsSection({
   profile,
   onSelectAuthor,
-  onCloseDialog,
 }: {
   profile: AuthorScientificProfile;
   onSelectAuthor: (memberId: string) => void;
-  onCloseDialog: () => void;
 }) {
   return (
     <div className="space-y-4">
@@ -554,7 +552,6 @@ export function CollaboratorsAndTopicsSection({
                   <Link
                     key={line.id}
                     href={`/research/#${line.id}`}
-                    onClick={onCloseDialog}
                     className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0086BA]/10 text-[#0086BA] dark:text-[#38bdf8] hover:bg-[#0086BA]/20 transition-colors"
                   >
                     {line.title}
