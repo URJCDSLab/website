@@ -459,6 +459,10 @@ export function AnnualTrendAndVenuesGrid({ profile }: { profile: AuthorScientifi
   );
 }
 
+function formatShortCoauthorName(fullName: string): string {
+  return fullName.trim().split(/\s+/).slice(0, 2).join(" ");
+}
+
 export function CollaboratorsAndTopicsSection({
   profile,
   onSelectAuthor,
@@ -513,7 +517,7 @@ export function CollaboratorsAndTopicsSection({
                       }}
                     />
                     <span className="font-medium text-slate-800 dark:text-slate-200 truncate text-left">
-                      {collab.name}
+                      {formatShortCoauthorName(collab.name)}
                     </span>
                   </span>
                   <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tabular-nums bg-[#0086BA]/10 dark:bg-[#38bdf8]/15 text-[#0086BA] dark:text-[#38bdf8] shrink-0">
